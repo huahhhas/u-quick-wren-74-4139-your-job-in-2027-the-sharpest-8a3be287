@@ -27,6 +27,10 @@ def validate(line: str) -> None:
         )
     if "\n" in line or "\r" in line:
         raise ValueError("entry line must be exactly one line")
+    if line != line.strip():
+        raise ValueError("entry line must not have leading or trailing whitespace")
+    if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in line):
+        raise ValueError("entry line must not contain control characters")
 
 
 def main() -> None:

@@ -1,20 +1,41 @@
-"""Entry for make.fun bounty: Your Job in 2027: The Sharpest Line.
+"""Your Job in 2027: The Sharpest Line — make.fun bounty entry.
 
-Writes exactly one line — one sentence, 130 characters — to /output/entry.txt.
-Python standard library only, no network, fully deterministic.
+Writes one sharp, funny, original line about a job in 2027 to
+$OUTPUT_DIR/entry.txt (default /output/entry.txt).
+
+Pure Python stdlib, deterministic, no randomness, no network.
 """
 
 import os
 
-LINE = "By 2027, the claims adjuster won't inspect your flooded kitchen \u2014 the AI will deny it from a photo and call the mold pre-existing."
+ENTRY_LINE = (
+    "By 2027, the librarian won't shush you — the books will file a noise "
+    "complaint, fine you in overdue fees, and shelve you under Fiction."
+)
 
-OUTPUT_PATH = "/output/entry.txt"
+MAX_CHARS = 140
+
+
+def validate(line: str) -> None:
+    """Check the line meets the bounty rules before writing."""
+    if not isinstance(line, str):
+        raise ValueError("entry line must be a string")
+    line.encode("utf-8")  # raises UnicodeEncodeError if not valid UTF-8
+    if not (1 <= len(line) <= MAX_CHARS):
+        raise ValueError(
+            f"entry line must be 1-{MAX_CHARS} characters, got {len(line)}"
+        )
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry line must be exactly one line")
 
 
 def main() -> None:
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
+    validate(ENTRY_LINE)
+    output_dir = os.environ.get("OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    entry_path = os.path.join(output_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(ENTRY_LINE + "\n")
 
 
 if __name__ == "__main__":

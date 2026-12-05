@@ -18,3 +18,9 @@
   the punchline lands on a classification joke only a library can deliver.
 - **2027 framing without cliché.** The year sets the near-future premise, but
   the humour comes from the job itself, not from a robot replacing a human.
+
+## Validation
+
+The program validates the line before writing it: exactly one line, 1–140
+characters, valid UTF-8, no leading or trailing whitespace, and no control
+characters (other than the single trailing newline the program itself adds).

@@ -1,26 +1,20 @@
-# Strategy
+# Strategy — Your Job in 2027: The Sharpest Line
+
+## The joke
+
+By 2027 the barista is all-knowing: they know your order, your mood,
+and even your credit score — the whole data-driven, hyper-personalised
+future of work in one person. And yet the one tiny human thing still
+fails: they spell your name wrong on the cup.
+
+The humour is the gap between omniscience and the smallest possible
+incompetence. The future gets smarter; the cup does not.
 
 ## The line
 
-> By 2027, the librarian won't shush you — the books will file a noise complaint, fine you in overdue fees, and shelve you under Fiction.
+> By 2027, the barista knows your order, your mood, and your credit score — and still spells your name wrong on the cup.
 
-## Why it lands
-
-- **Role reversal.** The librarian's signature move — the shush — is handed to
-  the books themselves. The quietest objects in the room become the
-  complainers, which is funny on first read.
-- **Specific, not generic.** It names real librarian-world details: noise
-  complaints, overdue fees, shelving. No vague "AI takes over" hand-waving;
-  the joke is built from the job's own vocabulary.
-- **Escalating absurdity in three beats.** File a complaint → fine you →
-  shelve *you*. Each step is more ridiculous than the last, and the final
-  twist ("shelve you under Fiction") turns the patron into a misfiled book —
-  the punchline lands on a classification joke only a library can deliver.
-- **2027 framing without cliché.** The year sets the near-future premise, but
-  the humour comes from the job itself, not from a robot replacing a human.
-
-## Validation
-
-The program validates the line before writing it: exactly one line, 1–140
-characters, valid UTF-8, no leading or trailing whitespace, and no control
-characters (other than the single trailing newline the program itself adds).
+- 118 characters (limit: 1–140)
+- Exactly one line
+- Original, written for this bounty; it differs from the previous
+  round's librarian line.
